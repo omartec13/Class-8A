@@ -4,29 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Delta Schools | Class 3/1</title>
+<title>Delta Schools | Class Reports</title>
 
 <style>
 :root {
     --navy: #0B1B3B;
     --gold: #D4AF37;
-    --bg: #F4F6FA;
-    --white: #FFFFFF;
-    --text: #17233C;
-    --muted: #8992A3;
+    --white: #ffffff;
+    --light: #f4f6fa;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--light);
+    color: #222;
     min-height: 100vh;
 }
 
@@ -34,109 +31,122 @@ body {
 
 header {
     background: var(--navy);
-    border-bottom: 3px solid var(--gold);
-    padding: 14px 7%;
+    color: white;
+    padding: 18px 7%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
+    gap: 15px;
 }
 
-.logo {
-    width: 145px;
-    max-height: 65px;
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-brand img {
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
-.header-title {
+.header-brand h2 {
+    font-size: 20px;
+}
+
+.header-brand span {
+    color: var(--gold);
+}
+
+.logout-btn {
+    display: none;
+    border: 1px solid var(--gold);
+    background: transparent;
     color: white;
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 /* LOGIN */
 
 #loginPage {
-    min-height: 85vh;
+    min-height: 80vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 25px;
+    padding: 30px 15px;
 }
 
 .login-box {
     background: white;
     width: 100%;
-    max-width: 390px;
+    max-width: 420px;
     padding: 35px;
-    border-radius: 15px;
+    border-radius: 14px;
     text-align: center;
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 10px 40px #0b1b3b12;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
 }
 
 .login-box img {
-    width: 155px;
-    max-height: 90px;
+    width: 95px;
+    height: 95px;
     object-fit: contain;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
-.login-box h2 {
+.login-box h1 {
     color: var(--navy);
-    font-size: 24px;
-    margin-bottom: 9px;
+    font-size: 27px;
+    margin-bottom: 8px;
 }
 
 .login-box p {
-    color: var(--muted);
-    font-size: 14px;
+    color: #777;
     margin-bottom: 25px;
 }
 
-input {
+.login-box input {
     width: 100%;
     padding: 14px;
     margin-bottom: 15px;
-    border: 1px solid #E1E4EA;
-    border-radius: 8px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
     outline: none;
     font-size: 15px;
-    background: white;
-    transition: .2s;
 }
 
-input:focus {
+.login-box input:focus {
     border-color: var(--gold);
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: .2s;
-}
-
-.login-btn {
-    background: var(--navy);
-    color: white;
-    padding: 14px;
+.main-btn {
     width: 100%;
-    font-size: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.login-btn:hover {
-    background: #19345F;
+.main-btn:hover {
+    background: #e6c34d;
+    transform: translateY(-2px);
 }
 
 #error {
-    color: #D33;
-    font-size: 13px;
-    margin-top: 13px;
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 14px;
+    display: none;
 }
 
-/* MAIN PAGE */
+/* MAIN WEBSITE */
 
 #mainPage {
     display: none;
@@ -145,11 +155,12 @@ button {
 .hero {
     background: var(--navy);
     color: white;
-    padding: 48px 7%;
+    padding: 65px 7%;
+    text-align: center;
 }
 
 .hero h1 {
-    font-size: 34px;
+    font-size: 36px;
     margin-bottom: 12px;
 }
 
@@ -158,141 +169,99 @@ button {
 }
 
 .hero p {
-    color: #CBD3E2;
-    font-size: 15px;
+    color: #d6d9e1;
+    font-size: 16px;
 }
-
-/* CONTENT */
 
 .container {
     width: 86%;
-    max-width: 1200px;
-    margin: 40px auto;
+    max-width: 1100px;
+    margin: 45px auto;
 }
 
 .section-title {
-    font-size: 23px;
     color: var(--navy);
-    margin-bottom: 22px;
-    font-weight: bold;
+    font-size: 27px;
+    margin-bottom: 10px;
 }
 
-.reports-grid,
+.section-description {
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* REPORTS */
+
+.report-card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--gold);
+}
+
+.report-card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.report-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.drive-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.drive-btn:hover {
+    background: #19376d;
+    transform: translateY(-2px);
+}
+
+/* TEACHERS */
+
 .teachers-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 18px;
 }
 
-/* REPORT CARDS */
-
-.report-card {
-    background: white;
-    border: 1px solid #E9EBEF;
-    border-radius: 12px;
-    padding: 23px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    box-shadow: 0 4px 18px #00000008;
-    transition: .25s;
-}
-
-.report-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 9px 25px #0b1b3b12;
-}
-
-.pdf-icon {
-    width: 45px;
-    height: 45px;
-    border-radius: 9px;
-    background: #F8F1DB;
-    color: #967517;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.report-card h3 {
-    color: var(--navy);
-    font-size: 18px;
-}
-
-.report-card p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.open-btn {
-    background: var(--navy);
-    color: white;
-    padding: 12px;
-    width: 100%;
-    margin-top: auto;
-}
-
-.open-btn:hover {
-    background: #19345F;
-}
-
-/* EMPTY STATE */
-
-.empty-state {
-    display: none;
-    background: white;
-    border: 1px solid #E9EBEF;
-    border-radius: 12px;
-    padding: 45px 20px;
-    text-align: center;
-    margin-top: 10px;
-}
-
-.empty-icon {
-    font-size: 35px;
-    margin-bottom: 15px;
-    color: var(--gold);
-}
-
-.empty-state h3 {
-    color: var(--navy);
-    margin-bottom: 10px;
-}
-
-.empty-state p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* TEACHERS */
-
-.teachers-section {
-    margin-top: 55px;
-}
-
 .teacher-card {
     background: white;
-    border: 1px solid #E9EBEF;
-    border-left: 3px solid var(--gold);
-    border-radius: 11px;
     padding: 23px;
-    transition: .2s;
+    border-radius: 10px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+    transition: 0.3s;
 }
 
 .teacher-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
 }
 
 .teacher-card h3 {
     color: var(--navy);
-    font-size: 17px;
     margin-bottom: 9px;
+    font-size: 18px;
 }
 
 .teacher-card p {
-    color: var(--muted);
+    color: #777;
     font-size: 14px;
 }
 
@@ -300,112 +269,117 @@ button {
 
 footer {
     background: var(--navy);
-    color: #D5D9E2;
+    color: white;
     text-align: center;
-    padding: 25px;
-    margin-top: 70px;
-    font-size: 13px;
+    padding: 25px 15px;
+    margin-top: 60px;
 }
 
-footer span {
-    color: var(--gold);
+footer p {
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .powered {
-    display: inline-block;
-    margin-top: 10px;
     color: var(--gold);
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
 }
 
-/* ALVEXOS POPUP */
+/* POPUP */
 
-.popup-overlay {
+.popup {
+    display: none;
     position: fixed;
     inset: 0;
-    background: #0009;
-    display: none;
+    background: rgba(0,0,0,0.65);
     justify-content: center;
     align-items: center;
     padding: 20px;
-    z-index: 100;
+    z-index: 1000;
 }
 
-.popup {
+.popup-content {
     background: white;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 340px;
-    padding: 30px;
+    padding: 35px;
+    border-radius: 14px;
     text-align: center;
-    box-shadow: 0 15px 50px #0003;
+    width: 100%;
+    max-width: 350px;
 }
 
-.popup h3 {
-    color: var(--navy);
-    font-size: 20px;
-}
-
-.popup img {
-    width: 140px;
-    max-height: 90px;
+.popup-content img {
+    width: 85px;
+    height: 85px;
     object-fit: contain;
-    margin: 18px 0;
+    margin-bottom: 15px;
 }
 
-.popup p {
-    color: var(--muted);
-    font-size: 13px;
+.popup-content h2 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.popup-content p {
+    color: #777;
+    margin-bottom: 20px;
 }
 
 .close-btn {
-    background: var(--navy);
-    color: white;
-    padding: 11px 27px;
-    margin-top: 22px;
+    padding: 10px 25px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 /* MOBILE */
 
 @media(max-width: 600px) {
-
     header {
-        padding: 13px 5%;
+        padding: 15px 5%;
     }
 
-    .logo {
-        width: 115px;
+    .header-brand h2 {
+        font-size: 16px;
     }
 
-    .header-title {
-        font-size: 12px;
+    .header-brand img {
+        width: 40px;
+        height: 40px;
     }
 
     .hero {
-        padding: 38px 6%;
+        padding: 50px 20px;
     }
 
     .hero h1 {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .container {
         width: 90%;
-        margin: 30px auto;
+        margin: 35px auto;
     }
 
     .section-title {
-        font-size: 21px;
+        font-size: 23px;
+    }
+
+    .report-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .drive-btn {
+        width: 100%;
+        text-align: center;
     }
 
     .login-box {
         padding: 28px 22px;
-    }
-
-    .reports-grid,
-    .teachers-grid {
-        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -413,13 +387,16 @@ footer span {
 
 <body>
 
-<!-- HEADER -->
-
 <header>
-    <img src="logo.png" class="logo" alt="Delta Schools">
-    <div class="header-title">CLASS 8A</div>
-</header>
+    <div class="header-brand">
+        <img src="logo.png" alt="Delta Schools Logo">
+        <h2>DELTA <span>SCHOOLS</span></h2>
+    </div>
 
+    <button class="logout-btn" id="logoutBtn" onclick="logout()">
+        Logout
+    </button>
+</header>
 
 <!-- LOGIN PAGE -->
 
@@ -427,155 +404,163 @@ footer span {
 
     <div class="login-box">
 
-        <img src="logo.png" alt="Delta Schools">
+        <img src="logo.png" alt="Delta Schools Logo">
 
-        <h2>Welcome Back</h2>
-
-        <p>Sign in to access Class 8A reports</p>
+        <h1>Welcome Back</h1>
+        <p>Class 3/1 Student Portal</p>
 
         <form id="loginForm">
 
             <input
                 type="text"
-                id="userId"
-                placeholder="Enter ID"
+                id="studentID"
+                placeholder="Student ID"
                 required
-                autocomplete="off">
+            >
 
             <input
                 type="password"
-                id="password"
-                placeholder="Enter Password"
-                required>
+                id="studentPassword"
+                placeholder="Password"
+                required
+            >
 
-            <button type="submit" class="login-btn">
-                Sign In
+            <button type="submit" class="main-btn">
+                Login
             </button>
 
         </form>
 
-        <div id="error"></div>
+        <div id="error">
+            Incorrect ID or Password. Please try again.
+        </div>
 
     </div>
 
 </section>
-
 
 <!-- MAIN PAGE -->
 
 <div id="mainPage">
 
     <section class="hero">
+        <h1>Class <span>3/1</span></h1>
+        <p>Your classroom portal for daily reports and academic information.</p>
+    </section>
 
-        <h1>Class <span>8A</span></h1>
+    <!-- REPORTS -->
 
-        <p>Daily Reports & Academic Information</p>
+    <section class="container">
+
+        <h2 class="section-title">Daily Reports</h2>
+
+        <p class="section-description">
+            Access the daily class reports through our official reports folder.
+        </p>
+
+        <div class="report-card">
+
+            <div>
+                <h3>Class Daily Reports</h3>
+                <p>
+                    View and access all available daily reports.
+                    Previous reports remain available in the folder.
+                </p>
+            </div>
+
+            <a
+                class="drive-btn"
+                href="https://drive.google.com/drive/folders/1VWq95fw-omQmjghqdYI36t3IcxbLzgR3"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Open Reports Folder
+            </a>
+
+        </div>
 
     </section>
 
+    <!-- TEACHERS -->
 
-    <main class="container">
+    <section class="container">
 
-        <!-- REPORTS -->
+        <h2 class="section-title">Our Teachers</h2>
 
-        <a href="https://drive.google.com/drive/folders/1VWq95fw-omQmjghqdYI36t3IcxbLzgR3"
-   target="_blank"
-   rel="noopener noreferrer"
-   class="drive-btn">
-   Open Reports Folder
-</a>
+        <p class="section-description">
+            Meet the teachers of Class 3/1.
+        </p>
 
-<style>
-.drive-btn {
-  display: inline-block;
-  background: #D4AF37;
-  color: #0B1B3B;
-  padding: 12px 24px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
-}
+        <div class="teachers-grid">
 
-.drive-btn:hover {
-  background: #e8c95c;
-  transform: translateY(-2px);
-}
-</style>
-        <section class="teachers-section">
-
-            <h2 class="section-title">Our Teachers</h2>
-
-            <div class="teachers-grid">
-
-                <div class="teacher-card">
-                    <h3>Science</h3>
-                    <p>Hisham El-Sherif</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>Mathematics</h3>
-                    <p>Mohamed Hassan</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>Social Studies</h3>
-                    <p>Mohamed Nabil</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>Arabic</h3>
-                    <p>Mohamed Rabie</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>English</h3>
-                    <p>Waheed Mohamed</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>Islamic Studies</h3>
-                    <p>Shafei Youssef</p>
-                </div>
-
-                <div class="teacher-card">
-                    <h3>Physical Education</h3>
-                    <p>Mohamed Ezzat</p>
-                </div>
-
+            <div class="teacher-card">
+                <h3>Hisham El-Sherif</h3>
+                <p>Science</p>
             </div>
 
-        </section>
+            <div class="teacher-card">
+                <h3>Mohamed Hassan</h3>
+                <p>Mathematics</p>
+            </div>
 
-    </main>
+            <div class="teacher-card">
+                <h3>Mohamed Nabil</h3>
+                <p>Social Studies</p>
+            </div>
+
+            <div class="teacher-card">
+                <h3>Mohamed Rabie</h3>
+                <p>Arabic</p>
+            </div>
+
+            <div class="teacher-card">
+                <h3>Waheed Mohamed</h3>
+                <p>English</p>
+            </div>
+
+            <div class="teacher-card">
+                <h3>Shafei Youssef</h3>
+                <p>Islamic Studies</p>
+            </div>
+
+            <div class="teacher-card">
+                <h3>Mohamed Ezzat</h3>
+                <p>Physical Education</p>
+            </div>
+
+        </div>
+
+    </section>
 
 </div>
-
 
 <!-- FOOTER -->
 
 <footer>
+    <p>Delta Schools | Class 3/1</p>
 
-    <p>Alvexos <span>©</span></p>
+    <p>
+        <span class="powered" onclick="openPopup()">
+            Powered by Alvexos
+        </span>
+    </p>
 
-    <span class="powered" onclick="showPopup()">
-        Powered by Alvexos
-    </span>
-
+    <p>Alvexos © 2026. All Rights Reserved.</p>
 </footer>
-
 
 <!-- ALVEXOS POPUP -->
 
-<div class="popup-overlay" id="popup">
+<div class="popup" id="alvPopup">
 
-    <div class="popup">
+    <div class="popup-content">
 
-        <h3>Powered by</h3>
+        <img src="alv.png" alt="Alvexos Logo">
 
-        <img src="alv.png" alt="Alvexos">
+        <h2>Alvexos</h2>
 
-        <p>Technology & Digital Solutions</p>
+        <p>
+            Technology and Digital Solutions
+        </p>
 
         <button class="close-btn" onclick="closePopup()">
             Close
@@ -585,267 +570,98 @@ footer span {
 
 </div>
 
-
 <script>
 
 /* LOGIN ACCOUNTS */
 
-const accounts = [
-    {id:"3545798", password:"4744765"},
-    {id:"5732755", password:"2578075"},
-    {id:"3553678", password:"3567888"},
-    {id:"5356677", password:"6788835"},
-];
+const accounts = {
+    "3545798": "4744765",
+    "5732755": "2578075",
+    "3553678": "3567888",
+    "5356677": "6788835",
+    "5784465": "5765857"
+};
 
+/* LOGIN */
 
-/* LOGIN SYSTEM */
+const loginForm = document.getElementById("loginForm");
 
-const loginPage = document.getElementById("loginPage");
-const mainPage = document.getElementById("mainPage");
+loginForm.addEventListener("submit", function(event) {
 
-document.getElementById("loginForm")
-.addEventListener("submit", function(e) {
+    event.preventDefault();
 
-    e.preventDefault();
+    const id = document.getElementById("studentID").value.trim();
+    const password = document.getElementById("studentPassword").value.trim();
 
-    const id = document.getElementById("userId").value.trim();
-    const pass = document.getElementById("password").value.trim();
+    if (accounts[id] && accounts[id] === password) {
 
-    const valid = accounts.some(account =>
-        account.id === id && account.password === pass
-    );
-
-    if(valid) {
-
-        sessionStorage.setItem("deltaLogin", "yes");
-
-        document.getElementById("error").textContent = "";
+        sessionStorage.setItem("studentLoggedIn", "yes");
 
         showMainPage();
 
     } else {
 
-        document.getElementById("error").textContent =
-            "Incorrect ID or Password. Please try again.";
+        document.getElementById("error").style.display = "block";
 
     }
 
 });
 
-
 /* SHOW MAIN PAGE */
 
 function showMainPage() {
 
-    loginPage.style.display = "none";
+    document.getElementById("loginPage").style.display = "none";
 
-    mainPage.style.display = "block";
+    document.getElementById("mainPage").style.display = "block";
 
-    loadReports();
-
-}
-
-
-/* AUTOMATIC SCHOOL DAYS */
-
-/*
-   School period:
-   4 December 2026 - 3 January 2027
-
-   Friday and Saturday are excluded.
-
-   Add the date of each uploaded PDF
-   to availableReports below.
-*/
-
-const availableReports = [
-
-    // Example:
-    // "4/12",
-    // "6/12",
-    // "7/12",
-
-    // Final exams
-    "3/1"
-
-];
-
-
-/* GET PDF FILE NAME */
-
-function getReportFile(date) {
-
-    if(date === "3/1") {
-        return "exams.pdf";
-    }
-
-    const [day, month] = date.split("/");
-
-    return `report${day}-${month}.pdf`;
+    document.getElementById("logoutBtn").style.display = "block";
 
 }
 
+/* LOGOUT */
 
-/* GENERATE SCHOOL DAYS */
+function logout() {
 
-function generateSchoolDays() {
+    sessionStorage.removeItem("studentLoggedIn");
 
-    const days = [];
+    document.getElementById("mainPage").style.display = "none";
 
-    const start = new Date(2026, 11, 4);
+    document.getElementById("loginPage").style.display = "flex";
 
-    const end = new Date(2027, 0, 3);
+    document.getElementById("logoutBtn").style.display = "none";
 
-    for(
-        let current = new Date(start);
-        current <= end;
-        current.setDate(current.getDate() + 1)
-    ) {
+    document.getElementById("loginForm").reset();
 
-        const weekday = current.getDay();
-
-        // Exclude Friday and Saturday
-        if(weekday === 5 || weekday === 6) {
-            continue;
-        }
-
-        const date =
-            `${current.getDate()}/${current.getMonth() + 1}`;
-
-        days.push({
-
-            date: date,
-
-            file: getReportFile(date),
-
-            title: date === "3/1"
-                ? "Final Exams"
-                : "Daily Report"
-
-        });
-
-    }
-
-    return days;
+    document.getElementById("error").style.display = "none";
 
 }
 
+/* CHECK LOGIN SESSION */
 
-/* LOAD AVAILABLE REPORTS */
-
-async function loadReports() {
-
-    const grid = document.getElementById("reportsGrid");
-
-    const empty = document.getElementById("emptyReports");
-
-    grid.innerHTML = "";
-
-    let count = 0;
-
-    const schoolDays = generateSchoolDays();
-
-    for(const report of schoolDays) {
-
-        if(!availableReports.includes(report.date)) {
-            continue;
-        }
-
-        const url = "reports/" + report.file;
-
-        try {
-
-            const response = await fetch(url, {
-                method: "HEAD",
-                cache: "no-store"
-            });
-
-            if(!response.ok) {
-                continue;
-            }
-
-            count++;
-
-            const card = document.createElement("div");
-
-            card.className = "report-card";
-
-            const icon = document.createElement("div");
-
-            icon.className = "pdf-icon";
-
-            icon.textContent = "PDF";
-
-            const title = document.createElement("h3");
-
-            title.textContent = report.title;
-
-            const date = document.createElement("p");
-
-            date.textContent = report.date;
-
-            const button = document.createElement("button");
-
-            button.className = "open-btn";
-
-            button.textContent = "View Report";
-
-            button.addEventListener("click", function() {
-
-                window.open(url, "_blank");
-
-            });
-
-            card.appendChild(icon);
-
-            card.appendChild(title);
-
-            card.appendChild(date);
-
-            card.appendChild(button);
-
-            grid.appendChild(card);
-
-        } catch(error) {
-
-            console.error("Report loading error:", error);
-
-        }
-
-    }
-
-    empty.style.display = count === 0 ? "block" : "none";
-
-}
-
-
-/* KEEP SESSION */
-
-if(sessionStorage.getItem("deltaLogin") === "yes") {
+if (sessionStorage.getItem("studentLoggedIn") === "yes") {
 
     showMainPage();
 
 }
 
-
 /* ALVEXOS POPUP */
 
-function showPopup() {
+function openPopup() {
 
-    document.getElementById("popup").style.display = "flex";
+    document.getElementById("alvPopup").style.display = "flex";
 
 }
 
 function closePopup() {
 
-    document.getElementById("popup").style.display = "none";
+    document.getElementById("alvPopup").style.display = "none";
 
 }
 
-document.getElementById("popup")
-.addEventListener("click", function(e) {
+document.getElementById("alvPopup").addEventListener("click", function(event) {
 
-    if(e.target === this) {
+    if (event.target === this) {
         closePopup();
     }
 
